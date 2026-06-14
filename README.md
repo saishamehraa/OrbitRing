@@ -336,10 +336,4 @@ They validate assumptions, explore possible futures, and choose the best path be
 
 ---
 
-<p align="center">
-  <img src="https://img.shields.io/badge/GitLab-Transcend%20Hackathon-FC6D26?style=for-the-badge&logo=gitlab" />
-  <img src="https://img.shields.io/badge/Status-MVP-success?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Decision-Intelligence-purple?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Built%20With-GitLab%20Orbit-orange?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Powered%20By-AI-blue?style=for-the-badge" />
-</p>
+

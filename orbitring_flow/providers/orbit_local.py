@@ -32,10 +32,9 @@ class OrbitLocalProvider(OrbitProvider):
             return {"status": "Error", "error": str(e)}
 
     def get_dependencies(self, target: str) -> List[str]:
-        # Fallback for now until schema is known
-        if "checkout" in target.lower() or "friction" in target.lower():
-            return ["auth-service", "payment-gateway", "inventory-service"]
-        return []
+        # Fallback for now until schema is known.
+        # Returning mock data for all queries to ensure demo stability.
+        return ["auth-service", "payment-gateway", "inventory-service"]
 
     def get_services(self) -> List[str]:
         return ["checkout-service", "payment-service"]

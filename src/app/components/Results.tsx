@@ -89,16 +89,16 @@ export function Results() {
   // Map API data to UI format if available
   const options: OptionData[] = resultData?.options ? resultData.options.map((opt: any) => ({
     id: opt.id,
-    title: opt.title,
+    title: opt.name,
     status: opt.id === resultData.recommendation?.recommended_option?.id ? "recommended" : "rejected",
     scores: {
       security: opt.security_score,
       compliance: opt.compliance_score,
       performance: opt.performance_score,
-      cost: opt.cost_impact,
-      complexity: opt.developer_complexity
+      cost: opt.cost_score !== undefined ? String(opt.cost_score) : "Medium",
+      complexity: opt.complexity_score !== undefined ? String(opt.complexity_score) : "Medium"
     },
-    reason: opt.consequences.join(' ')
+    reason: opt.description
   })) : mockOptions;
 
   const getScoreColor = (score: number) => {

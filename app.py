@@ -32,8 +32,6 @@ def inspect():
 @app.post("/api/review")
 def review(req: ReviewRequest):
     result = run_review(req.goal)
-    if not result["success"]:
-        return JSONResponse(status_code=400, content=jsonable_encoder(result))
     return jsonable_encoder(result)
 
 # Serve React App

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { UiSimulation } from "./UiSimulation";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import {
   ArrowLeft,
   Shield,
@@ -40,6 +40,8 @@ interface OptionData {
 }
 
 export function Results() {
+  const location = useLocation();
+  const resultData = location.state?.resultData;
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [showSimulation, setShowSimulation] = useState(false);
   const [isGeneratingPR, setIsGeneratingPR] = useState(false);
@@ -53,7 +55,7 @@ export function Results() {
     }, 1500);
   };
 
-  const options: OptionData[] = [
+  const mockOptions: OptionData[] = [
     {
       id: "opt1",
       title: "Option 1: Remove Authentication",
@@ -83,6 +85,21 @@ export function Results() {
       reason: "Too expensive. Requires new ML infrastructure (+$2,000/mo) for marginal gain.",
     },
   ];
+
+  // Map API data to UI format if available
+  const options: OptionData[] = resultData?.options ? resultData.options.map((opt: any) => ({
+    id: opt.id,
+    title: opt.title,
+    status: opt.id === resultData.recommendation?.recommended_option?.id ? "recommended" : "rejected",
+    scores: {
+      security: opt.security_score,
+      compliance: opt.compliance_score,
+      performance: opt.performance_score,
+      cost: opt.cost_impact,
+      complexity: opt.developer_complexity
+    },
+    reason: opt.consequences.join(' ')
+  })) : mockOptions;
 
   const getScoreColor = (score: number) => {
     if (score <= 4) return "#f87171"; // red

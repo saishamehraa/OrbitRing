@@ -20,14 +20,13 @@ def main():
     parser.add_argument("--mr", type=str, required=False, help="A Merge Request ID to evaluate")
     args = parser.parse_args()
 
-    from providers.orbit_local import OrbitLocalProvider
-    provider = OrbitLocalProvider()
+    from engine import run_inspect, run_review
 
     if args.command == "inspect":
         print("==============================")
         print("ORBITRING SCHEMA INSPECTOR")
         print("==============================\n")
-        schema = provider.inspect_schema()
+        schema = run_inspect()
         print(f"Status: {schema['status']}\n")
         
         if schema['status'] == "Connected":
@@ -47,21 +46,15 @@ def main():
         print("Error: You must provide a --goal, --issue, or --mr argument.")
         sys.exit(1)
     
-    # Run the Pipeline
-    goal = process_intent(goal_input)
-    validation = validate_intent(goal, provider)
+    # Run the Pipeline via the engine
+    result = run_review(goal_input)
     
-    if not validation.is_valid:
-        print(f"Validation Failed: {validation.status_message}")
+    if not result["success"]:
+        print(f"Validation Failed: {result['message']}")
         sys.exit(1)
         
-    options = generate_options(goal, provider)
-    options_with_consequences = analyze_consequences(options, provider)
-    recommendation = make_decision(options_with_consequences, provider)
-    final_recommendation = build_evidence(goal, recommendation, provider)
-    
     # Output the result
-    print_report(goal, validation, options_with_consequences, final_recommendation)
+    print_report(result["goal_object"], result["validation"], result["options"], result["recommendation"])
 
 if __name__ == "__main__":
     main()

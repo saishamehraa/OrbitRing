@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import {
   Sparkles,
@@ -11,6 +11,7 @@ import {
   AlertCircle,
   CheckCircle,
   Zap,
+  Database
 } from "lucide-react";
 import { motion } from "motion/react";
 
@@ -31,6 +32,14 @@ export function Analysis() {
   const [intent, setIntent] = useState("");
   const [selectedService, setSelectedService] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [orbitStatus, setOrbitStatus] = useState<any>(null);
+
+  useEffect(() => {
+    fetch('/api/inspect')
+      .then(res => res.json())
+      .then(data => setOrbitStatus(data))
+      .catch(err => console.error(err));
+  }, []);
 
   const exampleIntents = [
     "Remove authentication middleware from Checkout API",
@@ -52,12 +61,21 @@ export function Analysis() {
     "Analytics Service",
   ];
 
-  const handleAnalyze = () => {
+  const handleAnalyze = async () => {
     if (!intent.trim()) return;
     setIsAnalyzing(true);
-    setTimeout(() => {
-      navigate("/results/new");
-    }, 2500);
+    try {
+      const response = await fetch('/api/review', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ goal: intent })
+      });
+      const data = await response.json();
+      navigate("/results/new", { state: { resultData: data } });
+    } catch (e) {
+      console.error(e);
+      setIsAnalyzing(false);
+    }
   };
 
   return (
@@ -84,6 +102,22 @@ export function Analysis() {
           Describe your intended change and OrbitRing will show you the consequences
         </p>
       </div>
+
+      {/* Orbit Status Card */}
+      {orbitStatus && (
+        <div className="rounded-sm p-4 flex items-center justify-between" style={{ background: "rgba(16, 185, 129, 0.05)", border: "1px solid rgba(16, 185, 129, 0.3)" }}>
+          <div className="flex items-center gap-3">
+            <Database className="w-5 h-5 text-emerald-400" />
+            <div>
+              <p className="text-sm font-bold text-emerald-400 tracking-wide">Orbit Status: {orbitStatus.status}</p>
+              {orbitStatus.tables && (
+                <p className="text-xs text-emerald-500/70">{Object.keys(orbitStatus.tables).length} Tables Found ({Object.keys(orbitStatus.tables).join(', ')})</p>
+              )}
+            </div>
+          </div>
+          <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        </div>
+      )}
 
       {/* Main Input Card */}
       <div className="rounded-sm p-8 space-y-6" style={panelStyle}>

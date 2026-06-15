@@ -7,6 +7,10 @@ from pydantic import BaseModel
 import os
 
 from orbitring_flow.engine import run_inspect, run_review
+from orbitring_flow.db import init_db
+
+# Initialize database
+init_db()
 
 app = FastAPI(title="OrbitRing Consequence Engine")
 
@@ -23,7 +27,7 @@ class ReviewRequest(BaseModel):
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "orbit": "connected"}
+    return {"status": "ok", "orbit": "connected", "database": "connected"}
 
 @app.get("/api/inspect")
 def inspect():
@@ -32,7 +36,35 @@ def inspect():
 @app.post("/api/review")
 def review(req: ReviewRequest):
     result = run_review(req.goal)
-    return jsonable_encoder(result)
+    from orbitring_flow.db import save_review
+    
+    validation_status = None
+    confidence = None
+    rec_data = {}
+    
+    if "validation" in result:
+        val = result["validation"]
+        validation_status = val.status_message if hasattr(val, "status_message") else str(val)
+        
+    if "recommendation" in result:
+        rec = result["recommendation"]
+        if hasattr(rec, "confidence_percentage"):
+            confidence = rec.confidence_percentage
+        elif isinstance(rec, dict):
+            confidence = rec.get("confidence_percentage")
+        from fastapi.encoders import jsonable_encoder
+        rec_data = jsonable_encoder(rec)
+    
+    review_id = save_review(req.goal, rec_data, confidence, validation_status)
+    
+    encoded_result = jsonable_encoder(result)
+    encoded_result["review_id"] = review_id
+    return encoded_result
+
+@app.get("/api/reviews")
+def get_reviews_endpoint(limit: int = 10):
+    from orbitring_flow.db import get_reviews
+    return JSONResponse(content={"reviews": get_reviews(limit)})
 
 # Serve React App
 frontend_dist = os.path.join(os.path.dirname(__file__), "dist")

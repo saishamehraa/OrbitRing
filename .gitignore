@@ -8,3 +8,5 @@ __pycache__/
 orbit-graph.duckdb
 test_api.py
 test_fastapi.py
+take_screenshots.py
+orbitring.db

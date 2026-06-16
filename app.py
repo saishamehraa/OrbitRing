@@ -80,5 +80,5 @@ if os.path.exists(frontend_dist):
 
 if __name__ == "__main__":
     import uvicorn
-    print("🚀 Starting OrbitRing Consequence Engine...")
+    print("Starting OrbitRing Consequence Engine...")
     uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)

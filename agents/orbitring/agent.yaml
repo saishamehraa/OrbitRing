@@ -1,0 +1,22 @@
+name: OrbitRing
+version: 1.0.0
+
+description: >
+  Engineering Consequence Intelligence Agent powered by GitLab Orbit.
+
+inputs:
+  - goal
+  - merge_request
+  - issue
+
+outputs:
+  - validation
+  - options
+  - recommendation
+  - evidence
+
+orbit:
+  enabled: true
+
+entrypoint:
+  command: orbitring review

@@ -66,6 +66,8 @@ But all of them operate **after a decision has already been made.**
 
 # 🧠 OrbitRing
 
+![OrbitRing Architecture](docs/orbitring-architecture.png)
+
 OrbitRing introduces a new category: **Engineering Consequence Intelligence**.
 
 Instead of asking: *"What should I build?"*  
@@ -158,6 +160,22 @@ Orbit powers:
 
 Without Orbit, recommendations become assumptions.  
 With Orbit, recommendations become evidence-backed decisions.
+
+## GitLab Orbit Integration
+
+OrbitRing uses GitLab Orbit through:
+
+- Orbit Local
+- DuckDB graph storage
+- Schema discovery
+- Knowledge graph traversal
+
+Example:
+
+```bash
+orbitring inspect
+orbitring review --goal "Reduce checkout friction"
+```
 
 ---
 

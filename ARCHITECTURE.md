@@ -124,7 +124,7 @@ The core decision engine is an autonomous Python flow wrapped in a CLI:
 * `orbitring inspect` — Dynamically connects to the local GitLab Orbit graph and discovers the schema structure.
 
 ### 2. Orbit DuckDB Introspection
-Instead of hardcoding graph structures, OrbitRing uses a `duckdb` connection to natively query the `orbit-graph.duckdb` artifact produced by GitLab Orbit. OrbitRing automatically maps true graph tables like `gl_definition`, `File`, and `gl_edge` and extracts evidence using native SQL graph queries.
+Instead of hardcoding graph structures, OrbitRing uses a `duckdb` connection to natively query the `orbit-graph.duckdb` artifact produced by GitLab Orbit. OrbitRing discovers graph tables such as `gl_definition`, `File`, and `gl_edge` and uses repository relationship data to support evidence generation and consequence analysis.
 
 ### 3. GitLab AI Catalog Skill
 OrbitRing is packaged with `skills/orbitring_consequence_review/SKILL.md`, providing a reusable skill specification for future GitLab Duo Agent Platform integration that could be invoked within future Merge Request or Issue-based workflows.

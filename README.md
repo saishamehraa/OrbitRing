@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
 </p>
 
-> **OrbitRing is the first Engineering Consequence Intelligence Platform that uses GitLab Orbit to validate assumptions, generate alternative futures, and help teams choose the best engineering path with evidence.**
+> **OrbitRing is an Engineering Consequence Intelligence Platform that uses GitLab Orbit to validate assumptions, generate alternative futures, and help teams choose the best engineering path with evidence.**
 
 > **Most AI tools generate answers.**
 > **OrbitRing generates choices.**
@@ -192,6 +192,8 @@ OrbitRing helps teams:
 ---
 
 # 🎭 Illustrative Analysis Example
+
+The following example demonstrates how OrbitRing evaluates a hypothetical engineering goal using repository context and consequence-analysis workflows.
 
 ## Act 1 — Validate The Problem
 

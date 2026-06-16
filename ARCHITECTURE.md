@@ -116,7 +116,7 @@ Support every recommendation with traceable proof. Explains *why* a decision was
 
 ## Technical Implementation
 
-OrbitRing is deployed as a **GitLab Duo Agent Platform Skill and Flow**. 
+OrbitRing is packaged for GitLab Duo Agent Platform integration using an **Agent, Skill, and Flow** architecture. 
 
 ### 1. The CLI Agent Flow
 The core decision engine is an autonomous Python flow wrapped in a CLI:
@@ -127,4 +127,4 @@ The core decision engine is an autonomous Python flow wrapped in a CLI:
 Instead of hardcoding graph structures, OrbitRing uses a `duckdb` connection to natively query the `orbit-graph.duckdb` artifact produced by GitLab Orbit. OrbitRing automatically maps true graph tables like `gl_definition`, `File`, and `gl_edge` and extracts evidence using native SQL graph queries.
 
 ### 3. GitLab AI Catalog Skill
-OrbitRing is packaged with `skills/orbitring_consequence_review/SKILL.md`, formally registering it as a capability that the GitLab Duo Agent Platform can trigger during Merge Requests or Issue discussions.
+OrbitRing is packaged with `skills/orbitring_consequence_review/SKILL.md`, providing a reusable skill specification for future GitLab Duo Agent Platform integration that could be invoked within future Merge Request or Issue-based workflows.

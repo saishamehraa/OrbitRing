@@ -163,7 +163,7 @@ With Orbit, recommendations become evidence-backed decisions.
 
 ## GitLab Orbit Integration
 
-OrbitRing uses GitLab Orbit through:
+OrbitRing dynamically queries repository relationships exposed through GitLab Orbit to support validation, consequence analysis, and evidence generation workflows. It uses Orbit through:
 
 - Orbit Local
 - DuckDB graph storage

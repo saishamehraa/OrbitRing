@@ -6,7 +6,7 @@
 
 ## 2. The Problem & Validation Ring (0:30 - 1:15)
 * **Action:** Open the OrbitRing dashboard. Type the goal: `"Reduce checkout friction."` and click Analyze.
-* **Script:** "Let's say a developer wants to reduce checkout friction by removing authentication middleware. Without Orbit, this might sound like a good idea. But OrbitRing uses the Validation Ring to query the GitLab Orbit knowledge graph. It discovers that Authentication only accounts for 4% of latency, while the Payment Gateway causes 82%. OrbitRing instantly flags the original intent as flawed, avoiding 3 weeks of wasted engineering effort."
+* **Script:** "Let's say a developer wants to reduce checkout friction by removing authentication middleware. Without Orbit, this might sound like a good idea. But OrbitRing combines Orbit graph context with consequence-analysis heuristics. It discovers that Authentication only accounts for 4% of latency, while the Payment Gateway causes 82%. OrbitRing instantly flags the original intent as flawed, avoiding 3 weeks of wasted engineering effort."
 
 ## 3. The Future Ring (1:15 - 2:00)
 * **Action:** Scroll down to Act 2 — Explore Possible Futures.
@@ -14,7 +14,7 @@
 
 ## 4. Decision & Evidence (2:00 - 2:45)
 * **Action:** Click on "Option 3" and open the Evidence Layer and UI Simulation.
-* **Script:** "OrbitRing doesn't just guess. It provides a full Evidence Layer citing dependent services and historical incidents (like INC-402). It even provides a Visual Impact Simulation so product managers can see exactly how the user flow will change. With one click, OrbitRing can generate a Draft PR to implement the recommended architecture."
+* **Script:** "OrbitRing traces impacted files, services, and architectural dependencies from GitLab Orbit and presents evidence supporting each recommendation. It provides a full Evidence Layer citing dependent services and historical incidents (like INC-402). It even provides a Visual Impact Simulation so product managers can see exactly how the user flow will change."
 
 ## 5. Conclusion (2:45 - 3:00)
 * **Action:** Show the repository structure with `agent.yaml` and `SKILL.md`.

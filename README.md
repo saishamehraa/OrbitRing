@@ -183,6 +183,8 @@ orbitring review --goal "Reduce checkout friction"
 
 ## Act 1 — Validate The Problem
 
+![Dashboard](demo/screenshot-1.png)
+
 ### Developer Goal
 ```text
 Reduce checkout friction
@@ -209,6 +211,8 @@ Estimated wasted effort avoided:
 
 ## Act 2 — Explore Possible Futures
 
+![Options](demo/screenshot-2.png)
+
 Prevent teams from spending weeks implementing the wrong solution.
 
 OrbitRing doesn't reject ideas. OrbitRing explores futures.
@@ -232,6 +236,8 @@ Tradeoffs become visible instantly.
 ---
 
 ## Act 3 — Make The Decision
+
+![Decision](demo/screenshot-3.png)
 
 OrbitRing recommends:
 

@@ -321,7 +321,7 @@ OrbitRing MVP is designed to run against **Orbit Local** using a DuckDB knowledg
 
 1. **Clone & Install OrbitRing**
    ```bash
-   git clone https://gitlab.com/transcend05/orbitring.git
+   git clone https://gitlab.com/gitlab-ai-hackathon/transcend/39209404.git
    cd OrbitRing
    
    pip install -r requirements.txt

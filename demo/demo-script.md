@@ -98,3 +98,6 @@ orbitring_flow/
 
 **Q: Why isn't a normal AI chatbot enough?**
 > "A chatbot gives answers. OrbitRing evaluates alternatives. It helps teams compare possible implementation paths and understand trade-offs before committing engineering effort."
+
+**Q: Why couldn't I just query Orbit directly?**
+> "Orbit gives repository intelligence. OrbitRing adds a decision layer on top of that intelligence. Orbit tells us what exists and how things relate. OrbitRing helps determine which engineering path is most appropriate given those relationships."

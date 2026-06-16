@@ -169,6 +169,8 @@ OrbitRing uses GitLab Orbit through:
 - DuckDB graph storage
 - Schema discovery
 - Knowledge graph traversal
+- Repository relationship analysis
+- Dependency-aware consequence evaluation
 
 Example:
 

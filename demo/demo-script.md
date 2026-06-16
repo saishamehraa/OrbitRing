@@ -1,11 +1,20 @@
-# OrbitRing Demo Script
+# OrbitRing Demo Script & Strategy
+
+## Recommended Video Structure
+**30 sec** — Problem ("Teams debate decisions without evidence")
+**60 sec** — Live analysis ("Reduce checkout friction")
+**45 sec** — Alternative futures + recommendation
+**30 sec** — Evidence layer + Orbit integration
+**15 sec** — Repository structure (`agent.yaml`, `SKILL.md`, Orbit integration)
+
+---
 
 ## 1. Introduction (0:00 - 0:30)
 
 **Action:** Show the OrbitRing architecture diagram.
 
 **Script:**
-"Welcome to OrbitRing. Engineering decisions have consequences, but developers often can't see them until after code is merged. OrbitRing is a Decision Intelligence workflow powered by GitLab Orbit that helps developers evaluate architectural choices before implementation by combining repository intelligence, consequence analysis, and evidence-backed recommendations."
+"Welcome to OrbitRing. Engineering decisions have consequences, but developers often can't see them until after code is merged. OrbitRing is an Engineering Decision Intelligence workflow powered by GitLab Orbit that helps developers evaluate architectural choices before implementation by combining repository intelligence, consequence analysis, and evidence-backed recommendations."
 
 ---
 
@@ -41,4 +50,17 @@
 **Action:** Show the repository structure, including agent.yaml and SKILL.md.
 
 **Script:**
-"OrbitRing demonstrates how GitLab Orbit can be used for engineering decision intelligence. By validating assumptions, exploring alternatives, analyzing consequences, and presenting evidence, OrbitRing helps teams make better architectural decisions earlier in the software development lifecycle."
+"OrbitRing demonstrates how GitLab Orbit can move beyond code understanding and become a foundation for engineering decision intelligence. By validating assumptions, exploring alternatives, analyzing consequences, and presenting evidence, OrbitRing helps teams make better architectural decisions earlier in the software development lifecycle."
+
+---
+
+## 6. Common Questions for Judges
+
+**Q: How does Orbit actually help?**
+> "Orbit provides repository context and dependency relationships. OrbitRing uses that context to validate assumptions, identify impacted components, and support consequence analysis with evidence from the codebase."
+
+**Q: Is OrbitRing generating code?**
+> "No. OrbitRing operates before implementation. Its purpose is helping teams choose the right solution before writing code."
+
+**Q: Why isn't a normal AI chatbot enough?**
+> "A chatbot gives answers. OrbitRing evaluates alternatives. It helps teams compare possible implementation paths and understand trade-offs before committing engineering effort."

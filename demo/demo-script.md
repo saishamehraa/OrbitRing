@@ -10,7 +10,7 @@
 
 ## 3. The Future Ring (1:15 - 2:00)
 * **Action:** Scroll down to Act 2 — Explore Possible Futures.
-* **Script:** "Instead of just saying no, OrbitRing generates alternative futures. Here we see four options, each scored on Security, Compliance, Performance, Cost, and Complexity based on real repository data. Option 1 (Remove Auth) fails compliance. Option 2 (Token Exchange) is too complex. OrbitRing recommends Option 3: Session Optimization."
+* **Script:** "Instead of just saying no, OrbitRing generates alternative futures. Here we see four options, each scored on Security, Compliance, Performance, Cost, and Complexity based on real repository data. OrbitRing evaluates each option across security, performance, cost, compliance, and implementation complexity before recommending the strongest path."
 
 ## 4. Decision & Evidence (2:00 - 2:45)
 * **Action:** Click on "Option 3" and open the Evidence Layer and UI Simulation.

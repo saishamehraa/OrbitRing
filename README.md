@@ -321,8 +321,10 @@ OrbitRing MVP is designed to run against **Orbit Local** using a DuckDB knowledg
 
 1. **Clone & Install OrbitRing**
    ```bash
-   git clone https://github.com/your-org/OrbitRing.git
+   git clone https://gitlab.com/transcend05/orbitring.git
    cd OrbitRing
+   
+   pip install -r requirements.txt
    npm install
    ```
 
@@ -341,8 +343,9 @@ OrbitRing MVP is designed to run against **Orbit Local** using a DuckDB knowledg
 
 4. **Run the OS**
    ```bash
-   npm run dev
+   python app.py
    ```
+   *Then open `http://localhost:8000` in your browser.*
 
 ---
 

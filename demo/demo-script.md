@@ -21,10 +21,22 @@
 
 ## 2. Orbit Context Validation (0:30 - 0:40)
 
-**Action:** Run `orbitring inspect` in the terminal to show the Orbit connection and schema.
+**Action:** Run `orbitring inspect` in the terminal and show the output for 2-3 seconds:
+```text
+ORBITRING SCHEMA INSPECTOR
+
+Status: Connected
+
+Tables Found: 4
+
+File
+Directory
+gl_definition
+gl_edge
+```
 
 **Script:**
-"OrbitRing connects directly to the local GitLab Orbit knowledge graph and dynamically discovers available repository context."
+"Before analysis begins, OrbitRing verifies connectivity to the GitLab Orbit knowledge graph and discovers the available repository context."
 
 ---
 
@@ -42,7 +54,7 @@
 **Action:** Scroll down and open the Evidence Layer and UI Simulation.
 
 **Script:**
-"OrbitRing traces impacted files, services, and architectural relationships from GitLab Orbit and presents supporting evidence for each path. The Evidence Layer helps developers understand which repository assets are involved, what dependencies may be affected, and historical incidents that relate. This transforms architectural discussions from opinion-driven debates into evidence-backed discussions."
+"OrbitRing traces impacted files, services, and architectural relationships from GitLab Orbit and presents supporting evidence for each path. The Evidence Layer helps developers understand which repository assets are involved, what dependencies may be affected, and how architectural relationships influence the recommendation. This transforms architectural discussions from opinion-driven debates into evidence-backed discussions."
 
 ---
 
@@ -57,10 +69,22 @@
 
 ## 6. Conclusion (2:45 - 3:00)
 
-**Action:** Show the repository structure, including `agent.yaml` and `SKILL.md`.
+**Action:** Show the repository structure on screen:
+```text
+agents/
+  orbitring/
+    agent.yaml
+    AGENT.md
+
+skills/
+  orbitring_consequence_review/
+    SKILL.md
+
+orbitring_flow/
+```
 
 **Script:**
-"OrbitRing demonstrates how GitLab Orbit can move beyond code understanding and become a foundation for engineering decision intelligence. AI has made software creation faster. OrbitRing helps make software decisions smarter."
+"OrbitRing is packaged as a reusable GitLab Duo Agent with supporting skills and Orbit-powered analysis workflows. AI has made software creation faster. OrbitRing helps make software decisions smarter."
 
 ---
 

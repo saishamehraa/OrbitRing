@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import { DecisionHistory } from "./DecisionHistory";
 import {
   Sparkles,
   ArrowRight,
@@ -368,6 +369,13 @@ export function Analysis() {
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* Decision History Component at the bottom */}
+      {!isAnalyzing && (
+        <div className="pt-8">
+          <DecisionHistory />
         </div>
       )}
     </div>

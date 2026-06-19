@@ -98,9 +98,11 @@ export function Layout() {
         </main>
         
         {/* Sidebar */}
-        <div className="w-full md:w-72 flex-shrink-0">
-          <DecisionHistory />
-        </div>
+        {location.pathname.startsWith('/results') && (
+          <div className="w-full md:w-72 flex-shrink-0">
+            <DecisionHistory />
+          </div>
+        )}
       </div>
 
       {/* Footer */}

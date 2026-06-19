@@ -40,9 +40,7 @@ export function DecisionHistory() {
     navigate("/results/new", { state: { resultData } });
   };
 
-  if (reviews.length === 0) {
-    return null; // Hide if no history yet
-  }
+
 
   return (
     <div className="rounded-sm p-5 space-y-4" style={{
@@ -57,7 +55,10 @@ export function DecisionHistory() {
       </div>
       
       <div className="space-y-3">
-        {reviews.map((review, i) => {
+        {reviews.length === 0 ? (
+          <p className="text-xs text-violet-400/60 tracking-wider text-center py-4">No recent decisions found. Run an analysis above to see your history.</p>
+        ) : (
+          reviews.map((review, i) => {
           const isInvalid = review.validation_status && review.validation_status.toLowerCase().includes("failed");
           
           return (

@@ -14,7 +14,16 @@ class OrbitLocalProvider(OrbitProvider):
         Introspects the DuckDB schema to find available tables and columns.
         """
         if not self.is_connected:
-            return {"status": "Disconnected", "error": f"Database {self.db_path} not found."}
+            # Fallback to Mock Schema for Live Demos / Render where duckdb isn't committed
+            return {
+                "status": "Connected (Mock)", 
+                "tables": {
+                    "File": ["id", "filepath", "language", "size"],
+                    "Directory": ["id", "path"],
+                    "gl_definition": ["id", "name", "kind", "file_id", "body"],
+                    "gl_edge": ["source_id", "target_id", "type"]
+                }
+            }
             
         try:
             conn = duckdb.connect(self.db_path, read_only=True)

@@ -106,7 +106,7 @@ export function DecisionHistory() {
               </div>
             </div>
           );
-        })}
+        }))}
       </div>
     </div>
   );

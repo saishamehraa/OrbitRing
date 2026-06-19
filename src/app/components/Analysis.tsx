@@ -79,7 +79,7 @@ export function Analysis() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <div className="w-full max-w-[1200px] mx-auto space-y-8">
       {/* Header */}
       <div className="text-center space-y-5">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 text-xs tracking-[0.2em] uppercase font-semibold text-violet-300 border border-violet-500/30 bg-violet-500/10">

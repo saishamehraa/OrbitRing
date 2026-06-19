@@ -28,7 +28,7 @@ export function Layout() {
 
       {/* Header */}
       <header className="border-b border-violet-500/20 bg-black/30 backdrop-blur-xl sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="w-full max-w-[1800px] mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="relative">
               <div
@@ -92,7 +92,7 @@ export function Layout() {
       </header>
 
       {/* Main Content */}
-      <div className="flex-1 max-w-7xl mx-auto px-6 py-8 relative z-10 w-full flex flex-col md:flex-row gap-8 items-start">
+      <div className="flex-1 w-full max-w-[1800px] mx-auto px-6 py-8 relative z-10 flex flex-col md:flex-row gap-8 items-start">
         <main className="flex-1 min-w-0 w-full">
           <Outlet />
         </main>
@@ -107,7 +107,7 @@ export function Layout() {
 
       {/* Footer */}
       <footer className="border-t border-violet-500/20 bg-black/20 backdrop-blur-xl mt-20 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 py-6">
+        <div className="w-full max-w-[1800px] mx-auto px-6 py-6">
           <div className="flex items-center justify-between text-sm text-violet-400">
             <p className="tracking-wide">© 2026 OrbitRing. See the future before you commit.</p>
             <div className="flex items-center gap-2">
